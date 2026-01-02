@@ -1,0 +1,23 @@
+<script>
+function addMatch(){
+ const w = winner.value;
+ const l = loser.value;
+ const zero = document.getElementById("zeroWin").checked;
+
+ if(w === l){
+  alert("Aynı oyuncu seçilemez");
+  return;
+ }
+
+ matches.push({
+  w,
+  l,
+  zero,
+  t: new Date().toLocaleString("tr-TR")
+ });
+
+ document.getElementById("zeroWin").checked = false;
+ save();
+ render();
+}
+</script>
